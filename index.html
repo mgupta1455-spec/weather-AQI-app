@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Weather & Air Quality</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="top">
+    <h1>Weather &amp; Air Quality</h1>
+    <form id="search-form" autocomplete="off">
+      <input id="search-input" type="search" placeholder="Search a city, e.g. Amsterdam" aria-label="City" />
+      <button type="submit">Search</button>
+      <button type="button" id="locate-btn" title="Use my location">📍</button>
+    </form>
+    <ul id="results" class="results" hidden></ul>
+  </header>
+
+  <main>
+    <p id="status" class="status">Search for a city or use your location to get started.</p>
+
+    <section id="app" hidden>
+      <h2 id="place-name"></h2>
+
+      <div class="grid">
+        <!-- Current weather -->
+        <article class="card" id="current-card">
+          <h3>Now</h3>
+          <div class="now">
+            <span class="big-icon" id="now-icon"></span>
+            <span class="big-temp" id="now-temp"></span>
+          </div>
+          <p id="now-text" class="muted"></p>
+          <dl class="facts" id="now-facts"></dl>
+        </article>
+
+        <!-- Air quality -->
+        <article class="card" id="aq-card">
+          <div class="card-head">
+            <h3>Air quality <span class="live" title="Auto-refreshes every 10 minutes">● LIVE</span></h3>
+            <button id="refresh-aq" class="ghost" title="Refresh now">⟳</button>
+          </div>
+          <div class="aq-overall">
+            <span id="aq-index" class="aq-badge">–</span>
+            <div>
+              <strong id="aq-category"></strong>
+              <p id="aq-statement" class="muted small"></p>
+            </div>
+          </div>
+          <div class="pm-row">
+            <div class="pm" id="pm25"></div>
+            <div class="pm" id="pm10"></div>
+          </div>
+          <p id="aq-updated" class="muted small"></p>
+        </article>
+      </div>
+
+      <article class="card">
+        <h3>Next 12 hours</h3>
+        <div class="hourly" id="hourly"></div>
+      </article>
+
+      <article class="card">
+        <h3>5-day forecast</h3>
+        <p id="headline" class="muted"></p>
+        <div class="daily" id="daily"></div>
+      </article>
+    </section>
+  </main>
+
+  <footer>Data: <a href="https://www.accuweather.com" target="_blank" rel="noopener">AccuWeather</a></footer>
+  <script src="/app.js"></script>
+</body>
+</html>

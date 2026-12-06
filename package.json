@@ -1,0 +1,12 @@
+{
+  "name": "weather-aqi-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Simple weather forecast + real-time PM2.5 / PM10 monitor using the AccuWeather API. Deploys to Vercel.",
+  "scripts": {
+    "dev": "vercel dev"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
